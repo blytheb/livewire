@@ -18,6 +18,9 @@ class TaskIndex extends Component
     public function render()
     {
         return view('livewire.tasks.task-index')
-            ->title('Task Index');
+            ->title('Task Index')
+            ->with([
+                'button' => 'New Task',
+            ]);
     }
 }
