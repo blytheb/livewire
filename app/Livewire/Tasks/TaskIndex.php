@@ -28,6 +28,8 @@ class TaskIndex extends Component
             'name' => $this->name,
         ]);
 
+        session()->flash('message', 'Task created successfully.');
+
         return $this->redirect(route('tasks'));
     }
 
