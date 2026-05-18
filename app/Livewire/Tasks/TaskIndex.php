@@ -19,6 +19,29 @@ class TaskIndex extends Component
         $this->tasks = Task::with('user')->get();
     }
 
+    public function hydrate()
+    {
+        dd('ok');
+    }
+
+    public function boot()
+    {
+        $this->tasks = Task::with('user')->get();
+    }
+
+    public function updating() {}
+
+    public function updated() {}
+
+    public function rendering($view, $data)
+    {
+        $data['name'] = 'John Doe';
+    }
+
+    public function rendered($view, $html) {}
+
+    public function dehydrate() {}
+
     public function save()
     {
         $this->validate();
