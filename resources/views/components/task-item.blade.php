@@ -2,7 +2,7 @@
     <div class="flex">
         <div class="ml-3 mt-1 flex-1 md:flex md:justify-between">
             <p class="text-sm font-bold text-pink-700">
-                {{ $task->name }}
+                {{ $task->name }} / {{ Carbon\Carbon::parse($task->updated_at)->format('d-m-Y H:i') }}
                 <span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-600 ring-1 ring-inset ring-gray-500/10">
                      Normal
                 </span>
