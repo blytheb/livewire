@@ -3,12 +3,19 @@
         <input
             type="text"
             class="rounded-md border-0 py-2 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6"
-            wire:model="name"
+            wire:model.live="name"
             />
-            <span class="absolute -ml-6 mt-2">
-                <span x-text="$wire.name.length"></span>
-            </span>
-        <x-button :button="$button" :click="'save'" />
+        <span class="absolute -ml-6 mt-2">
+            <span x-text="$wire.name.length"></span>
+        </span>
+        <x-button
+            :button="$button"
+            :click="'save'"
+        />
+
+        <div class="text-red-500">
+            @error('name') <span>{{ $message }} </span> @enderror
+        </div>
     </div>
 
     @foreach ($tasks as $task )

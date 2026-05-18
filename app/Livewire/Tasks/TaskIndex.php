@@ -3,6 +3,7 @@
 namespace App\Livewire\Tasks;
 
 use App\Models\Task;
+use Livewire\Attributes\Rule;
 use Livewire\Component;
 
 // #[Title('Task Index')]
@@ -10,6 +11,7 @@ class TaskIndex extends Component
 {
     public $tasks;
 
+    #[Rule('required|string|max:10')]
     public $name;
 
     public function mount()
@@ -19,6 +21,8 @@ class TaskIndex extends Component
 
     public function save()
     {
+        $this->validate();
+
         Task::create([
             'user_id' => 1,
             'name' => $this->name,
