@@ -4,6 +4,9 @@
             type="text"
             class="rounded-md border-0 py-2 text-gray-900 placeholder:text-gray-400 sm:text-sm sm:leading-6"
             wire:model.blur="name"
+            wire:mouseenter="save"
+            wire:keyup.enter="save"
+            wire:keydown.enter = "save"
             />
         <span class="absolute -ml-6 mt-2">
             <span x-text="$wire.name.length"></span>
